@@ -1,0 +1,9 @@
+Technical Details
+Dimensions: 32.3mm x 12.3mm x 29.9mm / 1.3" x 0.49" x 1.2"
+Spline Count: 21
+Weight: 8.4g
+No load speed: 110RPM (4.8v) / 130RPM (6v)
+Running Current (at no load): 100mA (4.8v) / 120mA (6v)
+Peak Stall Torque (4.8v): 1.3 kg/cm / 18.09 oz/in
+Peak Stall Torque (6v): 1.5 kg/cm / 20.86 oz/in
+Stall Current: 550mA (4.8v) / 650mA (6v)

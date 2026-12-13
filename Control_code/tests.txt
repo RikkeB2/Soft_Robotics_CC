@@ -1,0 +1,139 @@
+EXPERIMENTAL EVALUATION – GRIPPER
+
+1. REPEATABILITY AND ROBUSTNESS
+
+Objective:
+Evaluate grasp success and repeatability across different object classes.
+
+Procedure:
+- Select objects with different shapes, sizes, weights and material properties.
+- Perform a minimum of 5 trials per object.
+- Follow the same sequence for each trial:
+  1. Grasp object.
+  2. Pick up object.
+  3. Transport object.
+  4. Lower object.
+  5. Release object.
+
+Record:
+- Object and object class.
+- Lifting height (mm).
+- Transport distance (mm).
+- Approximate cycle duration (s).
+- Successful/failed grasp.
+- Failure mode, if applicable.
+- Video documentation.
+
+Results:
+- Table of individual trials.
+- Grasp success rate (%) per object.
+
+
+2. PAYLOAD AND HOLDING FORCE
+
+Objective:
+Determine the gripper's ability to hold objects under an applied load.
+
+Procedure:
+- Use the dynamometer setup in the laboratory.
+- Grasp the object.
+- Apply a pulling force manually at a slow and consistent rate until grasp failure.
+- Perform a minimum of 5 trials per object.
+
+Record:
+- Object mass (g).
+- Gripper mass (g).
+- Maximum holding force before failure (N).
+- Failure mode.
+
+Results:
+- Mean holding force (N).
+- Standard deviation (N).
+- Lifting ratio (object mass / gripper mass), where relevant.
+- Bar chart with standard deviation error bars.
+
+
+3. RESPONSE TIME
+
+Objective:
+Determine the time required to establish a stable grasp.
+
+Procedure:
+- Position the gripper around the object.
+- Send the actuation command.
+- Measure the time from the actuation command to a stable grasp.
+- Repeat under consistent conditions.
+
+Record:
+- Object.
+- Actuation command timestamp.
+- Stable grasp timestamp.
+- Response time (s).
+
+Results:
+- Table of measured response times.
+- Mean response time and standard deviation.
+
+
+4. SLIP, DEFORMATION AND FAILURE MODES
+
+Objective:
+Evaluate the gripper's ability to handle objects without slipping or causing unwanted deformation, particularly fragile and deformable objects.
+
+Procedure:
+- Grasp and lift the selected objects.
+- Observe object behaviour throughout the grasping and transportation sequence.
+- Inspect objects after release.
+
+Record:
+- Object.
+- Visible slip.
+- Visible deformation.
+- Permanent damage.
+- Grasp failure.
+- Description of failure mode.
+
+Results:
+- Table of observations per object.
+- Qualitative description of observed failure modes.
+
+
+5. ACTUATION INPUT
+
+Objective:
+Document the actuation inputs required to achieve a stable grasp.
+
+Record, where applicable:
+- Servo displacement or command.
+- Tendon displacement (mm).
+- Object.
+- Grasp outcome.
+
+Results:
+- Table of actuation inputs and corresponding grasp outcomes.
+
+
+6. SENSING (OPTIONAL)
+
+Objective:
+Evaluate relevant sensor measurements if sensing is integrated into the gripper.
+
+Potential measurements:
+- Pressure.
+- Force.
+- Finger curvature.
+- Object contact.
+- Proprioceptive signals.
+
+Results:
+- Table or description of recorded sensor measurements.
+
+
+GENERAL EXPERIMENTAL CONDITIONS
+
+- Maintain consistent experimental conditions across trials.
+- Document the experimental setup.
+- Record the actuation settings.
+- Document deviations from the experimental procedure.
+- Record failed trials as well as successful trials.
+- Document relevant experiments using video.
