@@ -8,12 +8,17 @@ This project provides an experimental testing framework for a tendon-driven soft
 
 | File / folder | Description |
 |---|---|
-| `gripper_testing/` | Arduino control and experimental procedures |
-| `serial_logger.py` | Serial communication and automatic CSV logging |
-| `analyse_results.py` | Statistical analysis and figure generation |
-| `results/` | Experimental measurements and analysis outputs |
-| `motor_spec.txt` | Servo motor specifications |
-| `tests.txt` | Experimental requirements |
+| `Cadfile/` | CAD files for the gripper hardware |
+| `Cadfile/Gear-Holder.stl` | STL model for the gear holder |
+| `Control_code/` | Arduino firmware and Python experiment tools |
+| `Control_code/gripper_testing.ino` | Arduino sketch entry point |
+| `Control_code/gripper_control.cpp` and `.h` | Servo control implementation and interface |
+| `Control_code/experimental_testing.cpp` and `.h` | Experimental procedure implementation and interface |
+| `Control_code/serial_logger.py` | Serial communication and automatic CSV logging |
+| `Control_code/analyse_results.py` | Statistical analysis and figure generation |
+| `Control_code/results/` | Experimental measurements and analysis outputs |
+| `Control_code/motor_spec.txt` | Servo motor specifications |
+| `Control_code/tests.txt` | Experimental requirements |
 
 ## Setup
 
@@ -33,7 +38,7 @@ arduino-cli lib install Servo
 Compile the Arduino implementation:
 
 ```cmd
-arduino-cli compile --fqbn arduino:avr:uno gripper_testing
+arduino-cli compile --fqbn arduino:avr:uno Control_code/gripper_testing.ino
 ```
 
 ## Running the experiments
@@ -47,13 +52,13 @@ arduino-cli compile --fqbn arduino:avr:uno gripper_testing
 2. Upload the Arduino program (replace `COM3` with the correct port):
 
    ```cmd
-   arduino-cli compile --upload --fqbn arduino:avr:uno --port COM3 gripper_testing
+   arduino-cli compile --upload --fqbn arduino:avr:uno --port COM3 Control_code/gripper_testing.ino
    ```
 
 3. Start the experimental logger:
 
    ```cmd
-   python serial_logger.py
+   python Control_code/serial_logger.py
    ```
 
 4. Select the appropriate option from the main menu:
@@ -66,7 +71,7 @@ arduino-cli compile --fqbn arduino:avr:uno gripper_testing
    | 4 | System status |
    | 5 | Stop servo movement commands |
 
-5. Follow the terminal instructions. Completed trials are automatically saved in `results/`.
+5. Follow the terminal instructions. Completed trials are automatically saved in `Control_code/results/`.
 
 ## Experimental measurements
 
@@ -88,16 +93,16 @@ For holding force tests, prefix failure descriptions with `failure:` or `limit:`
 After completing the experiments, run:
 
 ```cmd
-python analyse_results.py
+python Control_code/analyse_results.py
 ```
 
-Summary tables, performance metrics and figures with standard deviation error bars are saved in `results/analysis/`.
+Summary tables, performance metrics and figures with standard deviation error bars are saved in `Control_code/results/analysis/`.
 
 ## Software verification
 
 ```cmd
-arduino-cli compile --fqbn arduino:avr:uno --warnings all gripper_testing
-python -m py_compile serial_logger.py analyse_results.py
+arduino-cli compile --fqbn arduino:avr:uno --warnings all Control_code/gripper_testing.ino
+python -m py_compile Control_code/serial_logger.py Control_code/analyse_results.py
 ```
 
 ## Safety and limitations
